@@ -154,3 +154,21 @@ body:has(dialog[open]){overflow:hidden}
   color:var(--paper);
   border-color:var(--ink);
 }
+
+.gallery-entry {
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+}
+.gallery-entry span {font-size:1.25em;line-height:1}
+@media(prefers-reduced-motion:no-preference) {
+  .gallery-entry {transition:background-color .2s ease}
+  .gallery-entry span {transition:transform .2s ease}
+  .gallery-entry:is(:hover,:focus-visible) span {transform:translateY(4px)}
+  .gallery-entry:active span {transform:translateY(7px)}
+  #work:target .section-head {animation:gallery-heading-in .5s ease-out}
+}
+@keyframes gallery-heading-in {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
