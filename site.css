@@ -220,5 +220,6 @@ html.museum-transition {scroll-behavior:auto}
 }
 
 @media(min-width:701px) {
-  .branding-projects {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branding-projects,
+  .work .work-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
