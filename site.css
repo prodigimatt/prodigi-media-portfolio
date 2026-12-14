@@ -178,7 +178,24 @@ body:has(dialog[open]){overflow:hidden}
   text-align:center;
   background:#29211b;
 }
-.museum-entrance > img {object-position:center}
+.museum-entrance .intro-slide {
+  object-position:center;
+  opacity:0;
+  transition:opacity 850ms ease;
+}
+.museum-entrance .intro-slide.is-current {opacity:1}
+.intro-playback {
+  position:absolute;
+  top:14px;
+  right:14px;
+  min-height:44px;
+  padding:6px 12px;
+  border:1px solid #fff6e8a6;
+  background:#211910df;
+  color:#fff6e8;
+  font-size:.875rem;
+}
+.intro-playback:hover {background:#211910}
 .museum-entrance::after {
   background:linear-gradient(0deg,#170e09ee 0%,#170e097a 24%,transparent 58%);
 }
@@ -202,13 +219,14 @@ html.museum-transition {scroll-behavior:auto}
 .museum-entrance.is-entering > img {
   transform:scale(1.38);
   filter:brightness(.22);
-  transition:transform 620ms cubic-bezier(.42,0,.8,1), filter 620ms ease-in;
+  transition:opacity 850ms ease, transform 620ms cubic-bezier(.42,0,.8,1), filter 620ms ease-in;
 }
 .museum-entrance.is-entering .hero-inner {
   opacity:0;
   transition:opacity 320ms ease-out;
 }
 @media(prefers-reduced-motion:reduce) {
+  .museum-entrance .intro-slide,
   .museum-entrance.is-entering > img,
   .museum-entrance.is-entering .hero-inner {transition:none}
 }
