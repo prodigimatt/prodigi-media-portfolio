@@ -172,3 +172,43 @@ body:has(dialog[open]){overflow:hidden}
   from {opacity:0;transform:translateY(12px)}
   to {opacity:1;transform:translateY(0)}
 }
+
+.museum-entrance {
+  overflow:hidden;
+  text-align:center;
+  background:#29211b;
+}
+.museum-entrance > img {object-position:center}
+.museum-entrance::after {
+  background:linear-gradient(0deg,#170e09ee 0%,#170e097a 24%,transparent 58%);
+}
+.museum-entrance .hero-inner {
+  padding:24px 16px clamp(32px,7svh,84px);
+}
+.museum-entrance h1 {
+  font-size:clamp(2.9rem,7vw,7rem);
+  letter-spacing:.025em;
+}
+.museum-entrance .gallery-entry {
+  border:1px solid #f1ddbd;
+  background:#211910;
+  color:#fff6e8;
+}
+.museum-entrance .gallery-entry:is(:hover,:focus-visible) {
+  background:#f1ddbd;
+  color:#211910;
+}
+html.museum-transition {scroll-behavior:auto}
+.museum-entrance.is-entering > img {
+  transform:scale(1.38);
+  filter:brightness(.22);
+  transition:transform 620ms cubic-bezier(.42,0,.8,1), filter 620ms ease-in;
+}
+.museum-entrance.is-entering .hero-inner {
+  opacity:0;
+  transition:opacity 320ms ease-out;
+}
+@media(prefers-reduced-motion:reduce) {
+  .museum-entrance.is-entering > img,
+  .museum-entrance.is-entering .hero-inner {transition:none}
+}
