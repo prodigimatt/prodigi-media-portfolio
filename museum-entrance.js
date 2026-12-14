@@ -24,7 +24,7 @@ function startSlideshow() {
     slides[currentSlide].classList.remove('is-current');
     slides[next].classList.add('is-current');
     currentSlide = next;
-  }, 5500);
+  }, 3000);
 }
 
 prefersReducedMotion.addEventListener('change', event => {
