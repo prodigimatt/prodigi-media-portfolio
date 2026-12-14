@@ -92,11 +92,13 @@ body:has(dialog[open]){overflow:hidden}
 .temporary-forever .photo-grid,
 .matchroom .photo-grid,
 .tight-end-university .photo-grid,
-.yamil-yilian .photo-grid {align-items:start}
+.yamil-yilian .photo-grid,
+.boxing-collection .photo-grid {align-items:start}
 .temporary-forever .photo img,
 .matchroom .photo img,
 .tight-end-university .photo img,
 .yamil-yilian .photo img,
+.boxing-collection .photo img,
 .single-photo .photo img {
   height:auto;
   aspect-ratio:auto;
