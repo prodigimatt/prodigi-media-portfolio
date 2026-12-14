@@ -85,9 +85,11 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .temporary-forever .photo-grid,
-.matchroom .photo-grid {align-items:start}
+.matchroom .photo-grid,
+.tight-end-university .photo-grid {align-items:start}
 .temporary-forever .photo img,
 .matchroom .photo img,
+.tight-end-university .photo img,
 .single-photo .photo img {
   height:auto;
   aspect-ratio:auto;
@@ -117,4 +119,10 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:420px) {
   .inquiry-form {grid-template-columns:minmax(0,1fr)}
+}
+
+.sports-projects {grid-template-columns:repeat(2,minmax(0,1fr))}
+.sports-projects .project {grid-column:auto}
+@media(max-width:480px) {
+  .sports-projects {grid-template-columns:1fr}
 }
