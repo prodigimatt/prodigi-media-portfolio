@@ -25,7 +25,7 @@ h1{font-size:clamp(5rem,14vw,14rem);letter-spacing:-.025em}
 h1 span{color:#ef4b45}
 h2{font-size:clamp(3.3rem,7vw,7rem)}
 h3{font-size:clamp(2.2rem,4vw,4rem)}
-.hero-description{max-width:30ch;margin:22px 0}
+.hero-inner .button{margin-top:24px}
 .button{display:inline-block;padding:12px 18px;text-decoration:none;font-weight:700;border:1px solid transparent}
 .primary{background:var(--red);color:#fff}
 .primary:hover{background:#971b20}
