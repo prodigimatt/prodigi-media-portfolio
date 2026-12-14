@@ -131,3 +131,26 @@ body:has(dialog[open]){overflow:hidden}
 .wedding-projects h2 {font-size:clamp(1.6rem,4vw,3rem)}
 
 .collection .back {text-transform:uppercase}
+
+.sport-tabs:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:16px;
+}
+.sport-tabs button {
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid var(--rule);
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-weight:700;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.sport-tabs button[aria-selected="true"] {
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
