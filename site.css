@@ -184,18 +184,6 @@ body:has(dialog[open]){overflow:hidden}
   transition:opacity 850ms ease;
 }
 .museum-entrance .intro-slide.is-current {opacity:1}
-.intro-playback {
-  position:absolute;
-  top:14px;
-  right:14px;
-  min-height:44px;
-  padding:6px 12px;
-  border:1px solid #fff6e8a6;
-  background:#211910df;
-  color:#fff6e8;
-  font-size:.875rem;
-}
-.intro-playback:hover {background:#211910}
 .museum-entrance::after {
   background:linear-gradient(0deg,#170e09ee 0%,#170e097a 24%,transparent 58%);
 }

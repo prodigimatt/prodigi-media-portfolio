@@ -4,19 +4,16 @@ const galleryWork = document.querySelector('#work');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const slides = Array.from(museumEntrance.querySelectorAll('.intro-slide'));
-const playback = museumEntrance.querySelector('.intro-playback');
 let currentSlide = 0;
 let slideshowTimer;
 
 function stopSlideshow() {
   window.clearInterval(slideshowTimer);
   slideshowTimer = undefined;
-  playback.textContent = 'Play slideshow';
 }
 
 function startSlideshow() {
   if (slideshowTimer !== undefined) return;
-  playback.textContent = 'Pause slideshow';
   slideshowTimer = window.setInterval(() => {
     if (document.hidden || museumEntrance.getBoundingClientRect().bottom <= 0 ||
         museumEntrance.classList.contains('is-entering')) return;
@@ -30,13 +27,9 @@ function startSlideshow() {
   }, 5500);
 }
 
-playback.hidden = false;
-playback.addEventListener('click', () => {
-  if (slideshowTimer === undefined) startSlideshow();
-  else stopSlideshow();
-});
 prefersReducedMotion.addEventListener('change', event => {
   if (event.matches) stopSlideshow();
+  else startSlideshow();
 });
 if (prefersReducedMotion.matches) stopSlideshow();
 else startSlideshow();
