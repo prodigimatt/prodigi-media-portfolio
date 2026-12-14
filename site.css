@@ -65,3 +65,22 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.project-grid{grid-template-columns:1fr 1fr}.project,.project:nth-child(-n+2){grid-column:auto}.project:first-child{grid-column:1/-1}.project p{font-size:.875rem}.about{grid-template-columns:1fr}.photo-grid{grid-template-columns:1fr 1fr}.film-grid{grid-template-columns:1fr}.lightstage{grid-template-columns:1fr 1fr}.lightstage img{grid-row:1;grid-column:1/-1;height:72dvh}.lightstage button:last-child{justify-self:end}.hero>img{object-position:57% center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project img{transition:none}}
 @media(max-width:400px){.masthead{gap:10px;padding-inline:14px}.brand{font-size:1.12rem;gap:6px}.logo{width:33px;height:38px}.logo img{width:65px;height:65px}nav{gap:10px}nav a{font-size:.75rem}}
+
+.work-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.work-grid .project {grid-column:auto}
+.project-feature {margin-bottom:24px}
+.project-feature .project {grid-column:1/-1}
+.project-feature img {object-position:center 40%}
+.project-chapter + .project-chapter {margin-top:clamp(28px,5vw,64px)}
+.project-chapter h2 {margin-bottom:16px}
+.project-collection .photo img {aspect-ratio:2/3}
+.single-photo {grid-template-columns:minmax(0,540px)}
+.single-photo .photo img {aspect-ratio:auto}
+.project-pair a:last-child img {object-fit:contain;background:#f4f4f4}
+@media(max-width:700px) {
+  .work-grid, .project-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-pair .project:first-child {grid-column:auto}
+}
+@media(max-width:420px) {
+  .work-grid, .project-pair {grid-template-columns:1fr}
+}
