@@ -45,7 +45,12 @@ h3{font-size:clamp(2.2rem,4vw,4rem)}
 .project p{margin:8px 0 0}
 .about{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,96px);border-top:1px solid var(--rule)}
 .about img{display:block;width:100%;max-height:620px;object-fit:cover}
-.about p:not(.label){max-width:53ch}
+.about p:not(.label) {
+  max-width:53ch;
+  font-weight:700;
+  line-height:1.6;
+  text-transform:uppercase;
+}
 .contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:1px solid var(--rule)}
 footer{border-top:1px solid var(--rule);flex-wrap:wrap}
 footer a,.back{text-underline-offset:4px}
