@@ -93,3 +93,28 @@ body:has(dialog[open]){overflow:hidden}
   aspect-ratio:auto;
   object-fit:contain;
 }
+
+.contact.inquiry {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start}
+.inquiry h2 {margin-bottom:18px}
+.inquiry-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inquiry-form label {display:grid;gap:6px;min-width:0}
+.inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  border:1px solid #766f64;
+  border-radius:0;
+  padding:10px;
+  background:#fff;
+  color:inherit;
+  font:inherit;
+}
+.inquiry-form textarea {resize:vertical}
+.inquiry-wide {grid-column:1/-1}
+.inquiry-form .button {justify-self:start;cursor:pointer}
+@media(max-width:700px) {
+  .contact.inquiry {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px) {
+  .inquiry-form {grid-template-columns:minmax(0,1fr)}
+}
