@@ -135,3 +135,5 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .wedding-projects h2 {font-size:clamp(1.6rem,4vw,3rem)}
+
+.collection .back {text-transform:uppercase}
