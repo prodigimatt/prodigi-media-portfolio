@@ -84,8 +84,10 @@ body:has(dialog[open]){overflow:hidden}
   .work-grid, .project-pair {grid-template-columns:1fr}
 }
 
-.temporary-forever .photo-grid {align-items:start}
+.temporary-forever .photo-grid,
+.matchroom .photo-grid {align-items:start}
 .temporary-forever .photo img,
+.matchroom .photo img,
 .single-photo .photo img {
   height:auto;
   aspect-ratio:auto;
