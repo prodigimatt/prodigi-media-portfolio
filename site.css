@@ -14,7 +14,7 @@ button{font:inherit;cursor:pointer}
 nav{display:flex;gap:clamp(13px,3vw,38px)}
 nav a{font-weight:700;text-decoration:none;text-transform:uppercase;font-size:.875rem}
 nav a:hover,.back:hover{color:var(--red)}
-.hero{min-height:clamp(500px,76svh,840px);position:relative;display:grid;align-items:end;background:#27271e;color:#fff;isolation:isolate}
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);position:relative;display:grid;align-items:end;background:#27271e;color:#fff;isolation:isolate}
 .hero>img,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero>img{object-fit:cover;object-position:57% center}
 .hero::after{content:"";background:linear-gradient(90deg,#080807e8,#10100c9c 40%,#15151022 85%),linear-gradient(0deg,#1119,transparent 70%)}
@@ -78,7 +78,7 @@ dialog button{padding:7px 10px;border:1px solid #fff7;background:transparent;col
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){.project-grid{grid-template-columns:1fr 1fr}.project,.project:nth-child(-n+2){grid-column:auto}.project:first-child{grid-column:1/-1}.project p{font-size:.875rem}.about{grid-template-columns:1fr}.photo-grid{columns:2}.film-grid{grid-template-columns:1fr}.lightstage{grid-template-columns:1fr 1fr}.lightstage img{grid-row:1;grid-column:1/-1;height:72dvh}.lightstage button:last-child{justify-self:end}.hero>img{object-position:57% center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project img{transition:none}}
-@media(max-width:400px){.masthead{gap:10px;padding-inline:14px}.brand{font-size:1.12rem;gap:6px}.logo{width:33px;height:38px}.logo img{width:65px;height:65px}nav{gap:10px}nav a{font-size:.75rem}}
+@media(max-width:400px){.hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px)}.masthead{gap:10px;padding-inline:14px}.brand{font-size:1.12rem;gap:6px}.logo{width:33px;height:38px}.logo img{width:65px;height:65px}nav{gap:10px}nav a{font-size:.75rem}}
 
 .work-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 .work-grid .project {grid-column:auto}
