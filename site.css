@@ -84,3 +84,10 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:420px) {
   .work-grid, .project-pair {grid-template-columns:1fr}
 }
+
+.temporary-forever .photo-grid {align-items:start}
+.temporary-forever .photo img {
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+}
