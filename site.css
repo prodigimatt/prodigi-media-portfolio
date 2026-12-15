@@ -221,11 +221,9 @@ html.museum-transition {scroll-behavior:auto}
 }
 
 @media(min-width:701px) {
-  .branding-projects,
-  .work .work-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .branding-projects {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-.work .project[href="videos.html"]:last-child {grid-column:1/-1}
 
 .work .section-head h1,
 .about h1,
@@ -262,3 +260,25 @@ html.museum-transition {scroll-behavior:auto}
 @media(max-height:450px) {
   .landing-page .hero-inner {padding-block:16px}
 }
+
+.work .section-head h1 {font-size:clamp(2.5rem,5vw,5rem)}
+.gallery-depth .project {
+  min-height:0;
+  align-content:start;
+  background:#211e1a;
+}
+.gallery-depth .project img {
+  position:static;
+  z-index:auto;
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4 / 3;
+  object-fit:contain;
+  object-position:center;
+  background:#191713;
+}
+.gallery-depth .project::after {content:none}
+.gallery-depth .project:hover img {transform:none}
+.gallery-depth .project-copy {padding:14px}
+.gallery-depth .project h3 {font-size:clamp(1.6rem,3vw,2.6rem)}
