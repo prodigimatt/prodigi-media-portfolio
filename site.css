@@ -108,7 +108,7 @@ body:has(dialog[open]){overflow:hidden}
   border:1px solid #766f64;
   border-radius:0;
   padding:10px;
-  background:#fff;
+  background:var(--field, #fff);
   color:inherit;
   font:inherit;
 }
@@ -251,8 +251,9 @@ body:has(dialog[open]){overflow:hidden}
 :root[data-theme="dark"] {
   color-scheme:dark;
   --ink:#f6f1e6;
-  --paper:#302c22;
-  --rule:#655c4d;
+  --paper:#000;
+  --field:#000;
+  --rule:#444;
   --red:#ff7772;
 }
 .theme-toggle {
@@ -296,4 +297,14 @@ body:has(dialog[open]){overflow:hidden}
 :root[data-theme="dark"] .masthead .theme-toggle {
   background:transparent;
   color:inherit;
+}
+
+:root[data-theme="dark"] :is(.hero, .project, .film-grid iframe, dialog, .project-pair a:last-child img) {
+  background-color:var(--paper);
+}
+:root[data-theme="dark"] dialog::backdrop {background:#000e}
+:root[data-theme="dark"] .museum-entrance .gallery-entry {background:#000}
+:root[data-theme="dark"] .museum-entrance .gallery-entry:is(:hover,:focus-visible) {
+  background:#fff;
+  color:#000;
 }
