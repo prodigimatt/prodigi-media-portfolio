@@ -28,7 +28,7 @@ function showSlide() {
 
   player = document.createElement('iframe');
   player.className = 'intro-video';
-  player.title = "Trent's Slo Mo";
+  player.title = slide.dataset.videoTitle;
   player.tabIndex = -1;
   player.setAttribute('aria-hidden', 'true');
   player.allow = 'autoplay';
@@ -53,7 +53,8 @@ window.addEventListener('message', event => {
     player.contentWindow.postMessage({method:'play'}, event.origin);
   } else if (data?.event === 'play') {
     player.classList.add('is-playing');
-    scheduleNext(37000);
+    const duration = Number(slides[currentSlide].dataset.videoDuration);
+    scheduleNext((duration + 2) * 1000);
   } else if (data?.event === 'ended') {
     advanceSlide();
   }
