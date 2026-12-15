@@ -1,4 +1,4 @@
-:root{--ink:#201e1b;--paper:#f6f1e6;--red:#ba2427;--rule:#d7d0c1;--card:#eae2d3;--photo-mat:#e2d9ca;--head:"Barlow Condensed",Impact,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+:root{--ink:#201e1b;--paper:#f6f1e6;--red:#ba2427;--rule:#d7d0c1;--head:"Barlow Condensed",Impact,sans-serif;--body:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--body)}
@@ -231,28 +231,18 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .work .section-head h1 {font-size:clamp(2.5rem,5vw,5rem)}
-.work-frames .project {
-  min-height:0;
-  align-content:start;
-  background:var(--card);
-  color:var(--ink);
+.portfolio-covers .project {
+  min-height:clamp(255px,30vw,440px);
 }
-.work-frames .project img {
-  position:static;
-  z-index:auto;
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:4 / 3;
-  object-fit:contain;
-  object-position:center;
-  background:var(--photo-mat);
+.portfolio-covers .project img {object-position:center 45%}
+.portfolio-covers .project[href="sports.html"] img {object-position:center 53%}
+.portfolio-covers .project[href="branding.html"] img {object-position:center 45%}
+.portfolio-covers .project[href="wedding.html"] img {object-position:center 36%}
+.portfolio-covers .project h3 {font-size:clamp(1.8rem,3.6vw,3.7rem)}
+@media(max-width:700px) {
+  .portfolio-covers {grid-template-columns:1fr}
+  .portfolio-covers .project {min-height:clamp(245px,72vw,380px)}
 }
-.work-frames .project::after {content:none}
-.work-frames .project:hover img {transform:none}
-.work-frames .project-copy {padding:14px;color:var(--ink)}
-.work-frames .project h3 {font-size:clamp(1.6rem,3vw,2.6rem)}
-
 
 .photo-grid.portrait-rows {
   display:grid;
@@ -271,8 +261,6 @@ body:has(dialog[open]){overflow:hidden}
   --ink:#f6f1e6;
   --paper:#302c22;
   --rule:#655c4d;
-  --card:#40392d;
-  --photo-mat:#352f25;
   --red:#ff7772;
 }
 .theme-toggle {

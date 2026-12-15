@@ -32,6 +32,9 @@ function showSlide() {
   player.tabIndex = -1;
   player.setAttribute('aria-hidden', 'true');
   player.allow = 'autoplay';
+  player.addEventListener('load', () => {
+    player?.contentWindow?.postMessage({method:'ping'}, 'https://player.vimeo.com');
+  });
   player.src = slide.dataset.video;
   museumEntrance.insertBefore(player, museumEntrance.querySelector('.hero-inner'));
   scheduleNext(8000);
@@ -43,7 +46,7 @@ window.addEventListener('message', event => {
   if (typeof data === 'string') {
     try { data = JSON.parse(data); } catch { return; }
   }
-  if (data?.event === 'ready') {
+  if (data?.event === 'ready' || data?.method === 'ping') {
     for (const name of ['play', 'ended']) {
       player.contentWindow.postMessage({method:'addEventListener',value:name}, event.origin);
     }
