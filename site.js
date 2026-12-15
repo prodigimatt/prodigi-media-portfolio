@@ -45,6 +45,12 @@ if (navigation) {
     applyTheme(savedTheme);
     try { localStorage.setItem('prodigi-theme', savedTheme); } catch {}
   });
+  window.addEventListener('storage', event => {
+    if (event.storageArea !== localStorage || (event.key !== 'prodigi-theme' && event.key !== null)) return;
+    savedTheme = event.newValue;
+    applyTheme(savedTheme || (darkPreference.matches ? 'dark' : 'light'));
+  });
+
   darkPreference.addEventListener('change', event => {
     if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
   });
