@@ -229,25 +229,6 @@ html.museum-transition {scroll-behavior:auto}
 .about h1,
 .inquiry h1 {font-size:clamp(2.8rem,7vw,7rem);line-height:.93;overflow-wrap:anywhere}
 .inquiry h1 {margin-bottom:18px}
-.gallery-depth {
-  gap:clamp(14px,2vw,30px);
-}
-.gallery-depth .project {
-  border:clamp(4px,1vw,12px) solid #352b24;
-  box-shadow:0 7px 0 #211a15,0 14px 28px #211a1529;
-  background-color:#352b24;
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .gallery-depth .project {
-    transform:perspective(1000px) rotateX(var(--turn-x,0deg)) rotateY(var(--turn-y,0deg));
-    transition:transform 160ms ease,box-shadow 180ms ease;
-  }
-  .gallery-depth .project:hover,.gallery-depth .project:focus-visible {
-    box-shadow:0 10px 0 #211a15,0 22px 42px #211a1540;
-    z-index:1;
-  }
-}
-
 .landing-page {
   display:flex;
   flex-direction:column;
@@ -262,12 +243,12 @@ html.museum-transition {scroll-behavior:auto}
 }
 
 .work .section-head h1 {font-size:clamp(2.5rem,5vw,5rem)}
-.gallery-depth .project {
+.work-frames .project {
   min-height:0;
   align-content:start;
   background:#211e1a;
 }
-.gallery-depth .project img {
+.work-frames .project img {
   position:static;
   z-index:auto;
   display:block;
@@ -278,15 +259,8 @@ html.museum-transition {scroll-behavior:auto}
   object-position:center;
   background:#191713;
 }
-.gallery-depth .project::after {content:none}
-.gallery-depth .project:hover img {transform:none}
-.gallery-depth .project-copy {padding:14px}
-.gallery-depth .project h3 {font-size:clamp(1.6rem,3vw,2.6rem)}
+.work-frames .project::after {content:none}
+.work-frames .project:hover img {transform:none}
+.work-frames .project-copy {padding:14px}
+.work-frames .project h3 {font-size:clamp(1.6rem,3vw,2.6rem)}
 
-.room-page .section-head h1 {font-size:clamp(2.5rem,5vw,5rem)}
-.room-stage {height:clamp(300px,64svh,700px);background:#211e1a;overflow:hidden;touch-action:pan-y}
-.room-stage canvas {display:block;width:100%;height:100%}
-.room-toolbar:not([hidden]) {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}
-.room-links {display:flex;flex-wrap:wrap;gap:12px 22px;padding:0;list-style:none}
-.room-links a {text-underline-offset:4px}
-.room-links a[aria-current="true"] {font-weight:700}
