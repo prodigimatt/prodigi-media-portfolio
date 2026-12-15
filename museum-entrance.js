@@ -2,41 +2,83 @@ const museumEntrance = document.querySelector('.museum-entrance');
 const legacyPages = {'#work':'work.html','#about':'about.html','#contact':'contact.html'};
 if (Object.hasOwn(legacyPages, location.hash)) location.replace(legacyPages[location.hash]);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
 const slides = Array.from(museumEntrance.querySelectorAll('.intro-slide'));
 let currentSlide = 0;
 let slideshowTimer;
+let player;
 
-function updateBackdrop() {
-  museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slides[currentSlide].src + '")');
+function scheduleNext(delay = 3000) {
+  window.clearTimeout(slideshowTimer);
+  slideshowTimer = window.setTimeout(advanceSlide, delay);
 }
 
-updateBackdrop();
-
-function stopSlideshow() {
-  window.clearInterval(slideshowTimer);
-  slideshowTimer = undefined;
+function removePlayer() {
+  player?.remove();
+  player = undefined;
 }
 
-function startSlideshow() {
-  if (slideshowTimer !== undefined) return;
-  slideshowTimer = window.setInterval(() => {
-    if (document.hidden || museumEntrance.getBoundingClientRect().bottom <= 0) return;
+function showSlide() {
+  const slide = slides[currentSlide];
+  museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slide.src + '")');
+  removePlayer();
+  if (!slide.dataset.video) {
+    scheduleNext();
+    return;
+  }
 
-    const next = (currentSlide + 1) % slides.length;
-    if (!slides[next].complete || !slides[next].naturalWidth) return;
-
-    slides[currentSlide].classList.remove('is-current');
-    slides[next].classList.add('is-current');
-    currentSlide = next;
-    updateBackdrop();
-  }, 3000);
+  player = document.createElement('iframe');
+  player.className = 'intro-video';
+  player.title = "Trent's Slo Mo";
+  player.tabIndex = -1;
+  player.setAttribute('aria-hidden', 'true');
+  player.allow = 'autoplay';
+  player.src = slide.dataset.video;
+  museumEntrance.insertBefore(player, museumEntrance.querySelector('.hero-inner'));
+  scheduleNext(8000);
 }
 
-prefersReducedMotion.addEventListener('change', event => {
-  if (event.matches) stopSlideshow();
-  else startSlideshow();
+window.addEventListener('message', event => {
+  if (event.origin !== 'https://player.vimeo.com' || event.source !== player?.contentWindow) return;
+  let data = event.data;
+  if (typeof data === 'string') {
+    try { data = JSON.parse(data); } catch { return; }
+  }
+  if (data?.event === 'ready') {
+    for (const name of ['play', 'ended']) {
+      player.contentWindow.postMessage({method:'addEventListener',value:name}, event.origin);
+    }
+    player.contentWindow.postMessage({method:'play'}, event.origin);
+  } else if (data?.event === 'play') {
+    player.classList.add('is-playing');
+    scheduleNext(37000);
+  } else if (data?.event === 'ended') {
+    advanceSlide();
+  }
 });
-if (prefersReducedMotion.matches) stopSlideshow();
-else startSlideshow();
 
+function advanceSlide() {
+  if (prefersReducedMotion.matches || document.hidden) return;
+  const next = (currentSlide + 1) % slides.length;
+  if (!slides[next].complete || !slides[next].naturalWidth) {
+    scheduleNext();
+    return;
+  }
+  slides[currentSlide].classList.remove('is-current');
+  currentSlide = next;
+  slides[currentSlide].classList.add('is-current');
+  showSlide();
+}
+
+function updateSlideshow() {
+  window.clearTimeout(slideshowTimer);
+  if (prefersReducedMotion.matches || document.hidden) {
+    removePlayer();
+    return;
+  }
+  showSlide();
+}
+
+museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slides[0].src + '")');
+prefersReducedMotion.addEventListener('change', updateSlideshow);
+document.addEventListener('visibilitychange', updateSlideshow);
+updateSlideshow();
