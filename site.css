@@ -176,9 +176,10 @@ body:has(dialog[open]){overflow:hidden}
 .museum-entrance {
   overflow:hidden;
   text-align:center;
-  background:#29211b;
+  background:#211e1a;
 }
 .museum-entrance .intro-slide {
+  object-fit:contain;
   object-position:center;
   opacity:0;
   transition:opacity 850ms ease;
