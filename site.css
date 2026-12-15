@@ -1,4 +1,4 @@
-:root{--ink:#201e1b;--paper:#f6f1e6;--red:#ba2427;--rule:#d7d0c1;--head:"Barlow Condensed",Impact,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+:root{--ink:#201e1b;--paper:#f6f1e6;--red:#ba2427;--rule:#d7d0c1;--card:#eae2d3;--photo-mat:#e2d9ca;--head:"Barlow Condensed",Impact,sans-serif;--body:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 var(--body)}
@@ -234,7 +234,8 @@ body:has(dialog[open]){overflow:hidden}
 .work-frames .project {
   min-height:0;
   align-content:start;
-  background:#211e1a;
+  background:var(--card);
+  color:var(--ink);
 }
 .work-frames .project img {
   position:static;
@@ -245,11 +246,11 @@ body:has(dialog[open]){overflow:hidden}
   aspect-ratio:4 / 3;
   object-fit:contain;
   object-position:center;
-  background:#191713;
+  background:var(--photo-mat);
 }
 .work-frames .project::after {content:none}
 .work-frames .project:hover img {transform:none}
-.work-frames .project-copy {padding:14px}
+.work-frames .project-copy {padding:14px;color:var(--ink)}
 .work-frames .project h3 {font-size:clamp(1.6rem,3vw,2.6rem)}
 
 
@@ -270,6 +271,8 @@ body:has(dialog[open]){overflow:hidden}
   --ink:#f6f1e6;
   --paper:#302c22;
   --rule:#655c4d;
+  --card:#40392d;
+  --photo-mat:#352f25;
   --red:#ff7772;
 }
 .theme-toggle {
