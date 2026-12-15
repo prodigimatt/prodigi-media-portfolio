@@ -231,18 +231,10 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .work .section-head h1 {font-size:clamp(2.5rem,5vw,5rem)}
-.portfolio-covers .project {
-  min-height:clamp(255px,30vw,440px);
+@media(min-width:701px) {
+  .work .work-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.portfolio-covers .project img {object-position:center 45%}
-.portfolio-covers .project[href="sports.html"] img {object-position:center 53%}
-.portfolio-covers .project[href="branding.html"] img {object-position:center 45%}
-.portfolio-covers .project[href="wedding.html"] img {object-position:center 36%}
-.portfolio-covers .project h3 {font-size:clamp(1.8rem,3.6vw,3.7rem)}
-@media(max-width:700px) {
-  .portfolio-covers {grid-template-columns:1fr}
-  .portfolio-covers .project {min-height:clamp(245px,72vw,380px)}
-}
+.work .project[href="videos.html"]:last-child {grid-column:1/-1}
 
 .photo-grid.portrait-rows {
   display:grid;
