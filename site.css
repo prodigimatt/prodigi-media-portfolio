@@ -308,3 +308,65 @@ body:has(dialog[open]){overflow:hidden}
   background:#fff;
   color:#000;
 }
+
+.studio-banner {
+  display:flex;
+  align-items:center;
+  background:var(--ink);
+  color:var(--paper);
+  font:700 clamp(.95rem,2vw,1.45rem)/1.25 var(--head);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+:root[data-theme="dark"] .studio-banner {
+  background:#000;
+  color:#fff;
+  border-block:1px solid var(--rule);
+}
+.studio-banner-window {min-width:0;flex:1;overflow:hidden}
+.studio-banner-track {display:flex;animation:studio-banner-scroll 25s linear infinite}
+.studio-banner-track p {
+  display:flex;
+  justify-content:space-around;
+  flex:0 0 auto;
+  min-width:100%;
+  gap:2.5rem;
+  margin:0;
+  padding:.65rem 1.25rem;
+  white-space:nowrap;
+}
+.studio-banner-pause {
+  appearance:none;
+  flex:none;
+  width:2rem;
+  height:2rem;
+  margin:0 .5rem;
+  border:1px solid currentColor;
+  border-radius:50%;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.studio-banner-pause::before {
+  content:"";
+  width:.3rem;
+  height:.65rem;
+  border-inline:2px solid currentColor;
+}
+.studio-banner-pause:checked::before {
+  width:0;
+  height:0;
+  border:0;
+  border-block:.35rem solid transparent;
+  border-left:.55rem solid currentColor;
+}
+.studio-banner-pause:checked + .studio-banner-window .studio-banner-track,
+.studio-banner-window:hover .studio-banner-track {animation-play-state:paused}
+@keyframes studio-banner-scroll {
+  to {transform:translateX(-100%)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio-banner-pause, .studio-banner-track [aria-hidden] {display:none}
+  .studio-banner-track {animation:none}
+  .studio-banner-track p {white-space:normal;flex-wrap:wrap;gap:.35rem 1rem}
+}
