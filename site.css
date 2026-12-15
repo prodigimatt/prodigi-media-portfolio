@@ -288,3 +288,12 @@ body:has(dialog[open]){overflow:hidden}
   transition:opacity 350ms ease;
 }
 .museum-entrance .intro-video.is-playing {opacity:1}
+
+:root[data-theme="dark"] .masthead {
+  background:#000;
+  color:#fff;
+}
+:root[data-theme="dark"] .masthead .theme-toggle {
+  background:transparent;
+  color:inherit;
+}
