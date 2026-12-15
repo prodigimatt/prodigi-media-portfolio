@@ -324,12 +324,12 @@ body:has(dialog[open]){overflow:hidden}
   border-block:1px solid var(--rule);
 }
 .studio-banner-window {min-width:0;flex:1;overflow:hidden}
-.studio-banner-track {display:flex;animation:studio-banner-scroll 25s linear infinite}
+.studio-banner-track {display:flex;width:max-content;animation:studio-banner-scroll 25s linear infinite}
 .studio-banner-track p {
   display:flex;
   justify-content:space-around;
   flex:0 0 auto;
-  min-width:100%;
+  min-width:100vw;
   gap:2.5rem;
   margin:0;
   padding:.65rem 1.25rem;
@@ -363,10 +363,10 @@ body:has(dialog[open]){overflow:hidden}
 .studio-banner-pause:checked + .studio-banner-window .studio-banner-track,
 .studio-banner-window:hover .studio-banner-track {animation-play-state:paused}
 @keyframes studio-banner-scroll {
-  to {transform:translateX(-100%)}
+  to {transform:translateX(-50%)}
 }
 @media(prefers-reduced-motion:reduce) {
   .studio-banner-pause, .studio-banner-track [aria-hidden] {display:none}
-  .studio-banner-track {animation:none}
-  .studio-banner-track p {white-space:normal;flex-wrap:wrap;gap:.35rem 1rem}
+  .studio-banner-track {width:100%;animation:none}
+  .studio-banner-track p {min-width:0;width:100%;white-space:normal;flex-wrap:wrap;gap:.35rem 1rem}
 }
