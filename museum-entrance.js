@@ -1,6 +1,7 @@
 const museumEntrance = document.querySelector('.museum-entrance');
 const galleryEntry = museumEntrance.querySelector('.gallery-entry');
-const galleryWork = document.querySelector('#work');
+const legacyPages = {'#work':'work.html','#about':'about.html','#contact':'contact.html'};
+if (Object.hasOwn(legacyPages, location.hash)) location.replace(legacyPages[location.hash]);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const slides = Array.from(museumEntrance.querySelectorAll('.intro-slide'));
@@ -40,12 +41,9 @@ galleryEntry.addEventListener('click', event => {
   if (museumEntrance.classList.contains('is-entering')) return;
 
   museumEntrance.classList.add('is-entering');
-  window.setTimeout(() => {
-    document.documentElement.classList.add('museum-transition');
-    if (location.hash !== '#work') history.pushState(null, '', '#work');
-    galleryWork.scrollIntoView();
-    galleryWork.focus({preventScroll: true});
-    museumEntrance.classList.remove('is-entering');
-    requestAnimationFrame(() => document.documentElement.classList.remove('museum-transition'));
-  }, 620);
+  window.setTimeout(() => location.assign(galleryEntry.href), 620);
+});
+
+window.addEventListener('pageshow', () => {
+  museumEntrance.classList.remove('is-entering');
 });
