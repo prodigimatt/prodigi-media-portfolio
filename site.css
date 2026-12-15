@@ -359,3 +359,19 @@ body:has(dialog[open]){overflow:hidden}
   .studio-banner-track p {min-width:0;width:100%;white-space:normal;flex-wrap:wrap;gap:.35rem 1rem}
 }
 
+
+@media (max-width:700px) {
+  .landing-page .museum-entrance {container-type:size}
+  .museum-entrance .intro-slide {object-fit:cover}
+  .museum-entrance .intro-video {
+    inset:50% auto auto 50%;
+    width:max(100%, 177.778cqh);
+    height:max(100%, 56.25cqw);
+    transform:translate(-50%,-50%);
+  }
+  .museum-entrance .hero-inner {
+    position:relative;
+    z-index:1;
+    padding-bottom:max(24px, env(safe-area-inset-bottom));
+  }
+}
