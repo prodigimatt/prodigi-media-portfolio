@@ -359,19 +359,3 @@ body:has(dialog[open]){overflow:hidden}
   .studio-banner-track p {min-width:0;width:100%;white-space:normal;flex-wrap:wrap;gap:.35rem 1rem}
 }
 
-.landing-page .museum-entrance {min-height:calc(100svh - 120px)}
-.homepage-reels {width:100%}
-.homepage-reels h2 {margin-bottom:24px}
-.homepage-reels-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%, 320px),1fr));
-  align-items:start;
-  gap:20px;
-}
-.homepage-reels-grid .instagram-media {
-  width:100% !important;
-  min-width:0 !important;
-  max-width:none !important;
-  margin:0 !important;
-}
-.homepage-reels-grid blockquote {padding:16px;border:1px solid var(--rule)}
