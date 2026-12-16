@@ -47,6 +47,31 @@ function showSlide() {
     return;
   }
 
+  if (slide.dataset.video.startsWith('assets/')) {
+    const video = document.createElement('video');
+    video.className = 'intro-video';
+    video.muted = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.addEventListener('playing', () => {
+      if (player !== video) return;
+      video.classList.add('is-playing');
+      scheduleNext((video.duration + 2) * 1000);
+    }, {once: true});
+    video.addEventListener('ended', () => {
+      if (player === video) advanceSlide();
+    });
+    video.src = slide.dataset.video;
+    player = video;
+    museumEntrance.insertBefore(video, museumEntrance.querySelector('.hero-inner'));
+    scheduleNext(8000);
+    video.play().catch(() => {
+      if (player === video) scheduleNext();
+    });
+    return;
+  }
+
   player = document.createElement('iframe');
   player.className = 'intro-video';
   player.title = slide.dataset.videoTitle;
