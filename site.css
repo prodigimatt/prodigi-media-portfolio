@@ -401,3 +401,25 @@ body:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion: no-preference) {
   .masthead nav a { transition: color 160ms ease; }
 }
+
+.masthead .brand:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 5px;
+}
+.masthead .brand:is(:hover, :focus-visible) .logo img {
+  filter: drop-shadow(0 0 7px #ff3a3280);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masthead .brand .logo {
+    transition: transform 200ms ease;
+  }
+  .masthead .brand .logo img {
+    transition: filter 200ms ease;
+  }
+  .masthead .brand:is(:hover, :focus-visible) .logo {
+    transform: translateY(-2px) scale(1.08);
+  }
+  .masthead .brand:active .logo {
+    transform: scale(.97);
+  }
+}
