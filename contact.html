@@ -1,7 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Contact | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=black-theme"><script src="site.js?v=shared-theme" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Contact | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=black-theme"><script src="site.js?v=shared-theme" defer></script><style>
+.inquiry-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 54px);
+  background: #181513;
+  color: #fff;
+}
+.inquiry-intro .label, .inquiry-intro a { color: inherit; }
+.inquiry-intro .button.secondary { border-color: currentColor; }
+.inquiry-backdrop, .inquiry-intro::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.inquiry-backdrop { z-index: -2; object-fit: cover; }
+.inquiry-intro::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(120deg, #000d, #0009);
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="contact section inquiry" id="contact">
-  <div>
+  <div class="inquiry-intro">
+    <video class="inquiry-backdrop" muted loop playsinline poster="assets/home-elite.jpg" aria-hidden="true"></video>
     <p class="label">INQUIRIES</p>
     <h1>Let’s work.</h1>
     <a class="button secondary" href="mailto:prodigimediavisuals@gmail.com">Email Matthew</a>
@@ -22,4 +47,20 @@
     <label class="inquiry-wide">Tell me about your project <textarea name="message" rows="5" required></textarea></label>
     <button class="button primary" type="submit">Send inquiry</button>
   </form>
-</section></main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/">Instagram</a><small>© Prodigi Visuals LLC</small></footer></body></html>
+</section></main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/">Instagram</a><small>© Prodigi Visuals LLC</small></footer><script>
+(() => {
+  const clip = document.querySelector('.inquiry-backdrop');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function updatePlayback() {
+    if (motion.matches || document.hidden) {
+      clip.pause();
+      return;
+    }
+    if (!clip.hasAttribute('src')) clip.src = 'assets/home-elite.mp4';
+    clip.play().catch(() => {});
+  }
+  motion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  updatePlayback();
+})();
+</script></body></html>
