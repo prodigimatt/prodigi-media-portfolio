@@ -375,3 +375,29 @@ body:has(dialog[open]){overflow:hidden}
     padding-bottom:max(24px, env(safe-area-inset-bottom));
   }
 }
+
+.masthead nav {
+  --work-hover: #ae3027;
+  --about-hover: #795116;
+  --contact-hover: #286649;
+}
+
+:root[data-theme="dark"] .masthead nav {
+  --work-hover: #ff776b;
+  --about-hover: #e6ba72;
+  --contact-hover: #8bc6a5;
+}
+
+.masthead nav a[href="work.html"]:is(:hover, :focus-visible) {
+  color: var(--work-hover);
+}
+.masthead nav a[href="about.html"]:is(:hover, :focus-visible) {
+  color: var(--about-hover);
+}
+.masthead nav a[href="contact.html"]:is(:hover, :focus-visible) {
+  color: var(--contact-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead nav a { transition: color 160ms ease; }
+}
