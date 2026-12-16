@@ -3,7 +3,28 @@ const legacyPages = {'#work':'work.html','#about':'about.html','#contact':'conta
 if (Object.hasOwn(legacyPages, location.hash)) location.replace(legacyPages[location.hash]);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const slides = Array.from(museumEntrance.querySelectorAll('.intro-slide'));
-let currentSlide = 0;
+const photos = shuffle(slides.filter(slide => !slide.dataset.video));
+const videos = shuffle(slides.filter(slide => slide.dataset.video));
+let currentSlide = slides[0];
+let photoIndex = 0;
+let videoIndex = 0;
+let position = videos.length ? Math.floor(Math.random() * 4) : 0;
+let nextSlide;
+
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [items[index], items[other]] = [items[other], items[index]];
+  }
+  return items;
+}
+
+function selectNextSlide() {
+  if (position === 3 && videos.length) {
+    return videos[videoIndex++ % videos.length];
+  }
+  return photos[photoIndex++ % photos.length];
+}
 let slideshowTimer;
 let player;
 
@@ -18,7 +39,7 @@ function removePlayer() {
 }
 
 function showSlide() {
-  const slide = slides[currentSlide];
+  const slide = currentSlide;
   museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slide.src + '")');
   removePlayer();
   if (!slide.dataset.video) {
@@ -53,7 +74,7 @@ window.addEventListener('message', event => {
     player.contentWindow.postMessage({method:'play'}, event.origin);
   } else if (data?.event === 'play') {
     player.classList.add('is-playing');
-    const duration = Number(slides[currentSlide].dataset.videoDuration);
+    const duration = Number(currentSlide.dataset.videoDuration);
     scheduleNext((duration + 2) * 1000);
   } else if (data?.event === 'ended') {
     advanceSlide();
@@ -62,14 +83,23 @@ window.addEventListener('message', event => {
 
 function advanceSlide() {
   if (prefersReducedMotion.matches || document.hidden) return;
-  const next = (currentSlide + 1) % slides.length;
-  if (!slides[next].complete || !slides[next].naturalWidth) {
+  nextSlide ??= selectNextSlide();
+  nextSlide.loading = 'eager';
+  if (!nextSlide.complete) {
+    scheduleNext(150);
+    return;
+  }
+  if (nextSlide.naturalWidth) {
+    currentSlide.classList.remove('is-current');
+    currentSlide = nextSlide;
+    currentSlide.classList.add('is-current');
+    position = (position + 1) % 4;
+  } else {
+    nextSlide = undefined;
     scheduleNext();
     return;
   }
-  slides[currentSlide].classList.remove('is-current');
-  currentSlide = next;
-  slides[currentSlide].classList.add('is-current');
+  nextSlide = undefined;
   showSlide();
 }
 
@@ -85,4 +115,4 @@ function updateSlideshow() {
 museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slides[0].src + '")');
 prefersReducedMotion.addEventListener('change', updateSlideshow);
 document.addEventListener('visibilitychange', updateSlideshow);
-updateSlideshow();
+advanceSlide();
