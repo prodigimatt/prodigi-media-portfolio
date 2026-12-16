@@ -1,4 +1,55 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>My Work | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=black-theme"><script src="site.js?v=shared-theme" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="work section" id="work" tabindex="-1"><div class="section-head"><h1>My Work</h1></div><div class="project-grid work-grid"><a class="project" href="sports.html"><img src="assets/osceola-magic-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Sports</h3><p>Game day, training, and life around the ring.</p></div></a><a class="project" href="branding.html"><img src="assets/bybrazier-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Branding</h3><p>Campaign and product photography.</p></div></a><a class="project" href="wedding.html"><img src="assets/yamil-yilian-5431.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Weddings</h3><p>Ceremonies, portraits, and the celebration after.</p></div></a><a class="project" href="portraits.html"><img src="assets/chris-westry-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Portraits</h3><p>Studio and location portraits.</p></div></a><a class="project" href="videos.html"><img src="assets/trent-sherfield-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Videos</h3></div></a></div></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>My Work | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=black-theme"><script src="site.js?v=shared-theme" defer></script>
+<style>
+.gallery-doors { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-arrival .gallery-doors {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+  }
+  .gallery-doors::before,
+  .gallery-doors::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    background: #17120e;
+  }
+  .gallery-doors::before {
+    left: 0;
+    box-shadow: inset -2px 0 #a93a2d;
+    animation: gallery-open-left 540ms cubic-bezier(.65, 0, .25, 1) both;
+  }
+  .gallery-doors::after {
+    right: 0;
+    box-shadow: inset 2px 0 #a93a2d;
+    animation: gallery-open-right 540ms cubic-bezier(.65, 0, .25, 1) both;
+  }
+  @keyframes gallery-open-left { to { transform: translateX(-101%); } }
+  @keyframes gallery-open-right { to { transform: translateX(101%); } }
+}
+</style>
+<script>
+(() => {
+  try {
+    const entryTime = Number(sessionStorage.getItem('gallery-entry-time'));
+    sessionStorage.removeItem('gallery-entry-time');
+    const age = Date.now() - entryTime;
+    if (age >= 0 && age < 10000) {
+      const root = document.documentElement;
+      root.classList.add('gallery-arrival');
+      window.addEventListener('pageshow', () => {
+        window.setTimeout(() => root.classList.remove('gallery-arrival'), 600);
+      }, {once: true});
+    }
+  } catch {
+    // The gallery still opens when session storage is unavailable.
+  }
+})();
+</script>
+</head>
+<body><div class="gallery-doors" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="work section" id="work" tabindex="-1"><div class="section-head"><h1>My Work</h1></div><div class="project-grid work-grid"><a class="project" href="sports.html"><img src="assets/osceola-magic-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Sports</h3><p>Game day, training, and life around the ring.</p></div></a><a class="project" href="branding.html"><img src="assets/bybrazier-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Branding</h3><p>Campaign and product photography.</p></div></a><a class="project" href="wedding.html"><img src="assets/yamil-yilian-5431.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Weddings</h3><p>Ceremonies, portraits, and the celebration after.</p></div></a><a class="project" href="portraits.html"><img src="assets/chris-westry-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Portraits</h3><p>Studio and location portraits.</p></div></a><a class="project" href="videos.html"><img src="assets/trent-sherfield-01.jpg" alt="" loading="lazy" decoding="async"><div class="project-copy"><h3>Videos</h3></div></a></div></section>
 </main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/">Instagram</a><small>© Prodigi Visuals LLC</small></footer></body></html>
