@@ -54,45 +54,6 @@
   }
 }
 
-.home-social {
-  display: flex;
-  justify-content: center;
-  padding: 16px;
-}
-.home-social a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: inherit;
-}
-.home-social a:is(:hover, :focus-visible) { color: var(--red); }
-.instagram-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 2px solid currentColor;
-  border-radius: 7px;
-}
-.instagram-mark::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-}
-.instagram-mark::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-}
 </style></head>
 <body class="landing-page"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <div class="studio-banner">
@@ -125,11 +86,7 @@
 <img class="intro-slide" src="assets/home-free-agency.jpg" data-video-title="Free Agency Recap" data-video="assets/home-free-agency.mp4" alt="" loading="lazy" decoding="async">
 <div class="hero-inner"><h1>PRODIGI MEDIA<span>.</span></h1><a class="button primary gallery-entry" href="work.html">Enter the Art Gallery <span aria-hidden="true">→</span></a></div></section>
 </main>
-<footer class="home-social">
-  <a href="https://www.instagram.com/prodigi_media/" aria-label="Prodigi Media on Instagram">
-    <span class="instagram-mark" aria-hidden="true"></span>
-  </a>
-</footer>
+
 <script>
 document.querySelector('.gallery-entry').addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
