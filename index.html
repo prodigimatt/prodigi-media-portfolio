@@ -32,6 +32,25 @@
   object-fit: cover;
 }
 
+
+.home-instagram {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: clamp(32px, 6vw, 72px) clamp(16px, 4vw, 44px);
+  text-align: center;
+}
+.home-instagram h2 { margin: 0 0 24px; font-size: clamp(1.4rem, 3vw, 2rem); }
+.home-instagram a { color: inherit; }
+.home-instagram a:is(:hover, :focus-visible) { color: var(--red); }
+.instagram-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.instagram-preview img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 600px) {
+  .instagram-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style></head>
 <body class="landing-page"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <div class="studio-banner">
@@ -63,6 +82,23 @@
 <img class="intro-slide" src="assets/home-elite.jpg" data-video-title="Elite Skillz Camp" data-video="assets/home-elite.mp4" alt="" loading="lazy" decoding="async">
 <img class="intro-slide" src="assets/home-free-agency.jpg" data-video-title="Free Agency Recap" data-video="assets/home-free-agency.mp4" alt="" loading="lazy" decoding="async">
 <div class="hero-inner"><h1>PRODIGI MEDIA<span>.</span></h1><a class="button primary gallery-entry" href="work.html">Enter the Art Gallery <span aria-hidden="true">→</span></a></div></section>
+<section class="home-instagram" aria-labelledby="instagram-title">
+  <h2 id="instagram-title"><a href="https://www.instagram.com/prodigi_media/">View my work on Instagram</a></h2>
+  <a class="instagram-preview" href="https://www.instagram.com/prodigi_media/" aria-label="View the Prodigi Media Instagram profile">
+    <img src="assets/ceres-92-01.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/javien-elliott-02.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/jmr-basketball-01.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/elijah-flores-action-08.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/kendo-castaneda-msg-01.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/home-boxing-1873.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/trent-sherfield-01.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/jeff-badet-02-portrait.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/osceola-magic-01.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/antraveous-ingram-9554.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/tight-end-university-02.jpg" alt="" loading="lazy" decoding="async">
+    <img src="assets/yamil-yilian-5431.jpg" alt="" loading="lazy" decoding="async">
+  </a>
+</section>
 </main>
 
 <script>
