@@ -1,5 +1,29 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Photography &amp; Cinematography | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=mobile-hero"><script src="site.js?v=shared-theme" defer></script><script src="museum-entrance.js?v=chosen-mix" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Photography &amp; Cinematography | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=mobile-hero"><script src="site.js?v=shared-theme" defer></script><script src="museum-entrance.js?v=chosen-mix" defer></script><style>
+.museum-entrance .gallery-entry:focus-visible {
+  outline: 2px solid #fff6e8;
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .museum-entrance .gallery-entry {
+    transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .museum-entrance .gallery-entry:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #bc362a, 0 12px 24px #0008;
+  }
+  .museum-entrance .gallery-entry:is(:hover, :focus-visible) span {
+    transform: translateX(5px);
+  }
+  .museum-entrance .gallery-entry:active {
+    transform: translateY(2px) scale(.97);
+    box-shadow: 0 2px 0 #bc362a;
+  }
+  .museum-entrance .gallery-entry:active span {
+    transform: translateX(8px);
+  }
+}
+</style></head>
 <body class="landing-page"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <div class="studio-banner">
   <div class="studio-banner-window">
