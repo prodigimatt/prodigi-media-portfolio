@@ -1,32 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Contact | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=black-theme"><script src="site.js?v=shared-theme" defer></script><style>
-.inquiry-intro {
+#contact.inquiry {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  padding: clamp(24px, 5vw, 54px);
-  background: #181513;
+  max-width: none;
+  min-height: 75svh;
   color: #fff;
+  background: #181513;
 }
-.inquiry-intro .label, .inquiry-intro a { color: inherit; }
-.inquiry-intro .button.secondary { border-color: currentColor; }
-.inquiry-backdrop, .inquiry-intro::before {
+.inquiry-reels {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   pointer-events: none;
 }
-.inquiry-backdrop { z-index: -2; object-fit: cover; }
-.inquiry-intro::before {
+.inquiry-reels::after {
   content: "";
-  z-index: -1;
-  background: linear-gradient(120deg, #000d, #0009);
+  position: absolute;
+  inset: 0;
+  background: #0009;
+}
+.inquiry-backdrop { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.inquiry-intro .label, .inquiry-intro .button.secondary { color: #fff; }
+.inquiry-intro .button.secondary { border-color: currentColor; background: #181513; }
+#contact .inquiry-form {
+  padding: clamp(16px, 3vw, 32px);
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (max-width: 700px) {
+  .inquiry-reels { grid-template-columns: minmax(0, 1fr); }
+  .inquiry-backdrop:not(:first-child) { display: none; }
 }
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header><main id="main"><section class="contact section inquiry" id="contact">
+  <div class="inquiry-reels" aria-hidden="true">
+    <video class="inquiry-backdrop" muted loop playsinline poster="assets/3d-mike.jpg" data-source="assets/3d-mike.mp4"></video>
+    <video class="inquiry-backdrop" muted loop playsinline poster="assets/home-june-29.jpg" data-source="assets/home-june-29.mp4"></video>
+    <video class="inquiry-backdrop" muted loop playsinline poster="assets/home-hype.jpg" data-source="assets/home-hype.mp4"></video>
+  </div>
   <div class="inquiry-intro">
-    <video class="inquiry-backdrop" muted loop playsinline poster="assets/home-elite.jpg" aria-hidden="true"></video>
     <p class="label">INQUIRIES</p>
     <h1>Let’s work.</h1>
     <a class="button secondary" href="mailto:prodigimediavisuals@gmail.com">Email Matthew</a>
@@ -48,17 +63,21 @@
   </form>
 </section></main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/">Instagram</a><small>© Prodigi Visuals LLC</small></footer><script>
 (() => {
-  const clip = document.querySelector('.inquiry-backdrop');
+  const clips = document.querySelectorAll('.inquiry-backdrop');
+  const narrow = window.matchMedia('(max-width: 700px)');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function updatePlayback() {
-    if (motion.matches || document.hidden) {
-      clip.pause();
-      return;
-    }
-    if (!clip.hasAttribute('src')) clip.src = 'assets/home-elite.mp4';
-    clip.play().catch(() => {});
+    clips.forEach((clip, index) => {
+      if (motion.matches || document.hidden || (narrow.matches && index > 0)) {
+        clip.pause();
+        return;
+      }
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.source;
+      clip.play().catch(() => {});
+    });
   }
   motion.addEventListener('change', updatePlayback);
+  narrow.addEventListener('change', updatePlayback);
   document.addEventListener('visibilitychange', updatePlayback);
   updatePlayback();
 })();
