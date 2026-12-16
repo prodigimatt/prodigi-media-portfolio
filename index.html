@@ -31,6 +31,28 @@
   transform: none;
   object-fit: cover;
 }
+
+.landing-page .masthead .brand:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 5px;
+}
+.landing-page .masthead .brand:is(:hover, :focus-visible) .logo img {
+  filter: drop-shadow(0 0 7px #ff3a3280);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .masthead .brand .logo {
+    transition: transform 200ms ease;
+  }
+  .landing-page .masthead .brand .logo img {
+    transition: filter 200ms ease;
+  }
+  .landing-page .masthead .brand:is(:hover, :focus-visible) .logo {
+    transform: translateY(-2px) scale(1.08);
+  }
+  .landing-page .masthead .brand:active .logo {
+    transform: scale(.97);
+  }
+}
 </style></head>
 <body class="landing-page"><a class="skip" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="./" aria-label="Prodigi Media home"><span class="logo"><img src="assets/logo.png" alt=""></span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
 <div class="studio-banner">
