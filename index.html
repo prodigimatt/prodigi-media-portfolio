@@ -24,37 +24,6 @@
   }
 }
 
-.gallery-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-}
-.gallery-transition::before,
-.gallery-transition::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  width: 50%;
-  background: #17120e;
-}
-.gallery-transition::before {
-  left: 0;
-  transform: translateX(-101%);
-  box-shadow: inset -2px 0 #a93a2d;
-}
-.gallery-transition::after {
-  right: 0;
-  transform: translateX(101%);
-  box-shadow: inset 2px 0 #a93a2d;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-transition.is-entering::before,
-  .gallery-transition.is-entering::after {
-    transition: transform 420ms cubic-bezier(.65, 0, .25, 1);
-    transform: translateX(0);
-  }
-}
 .landing-page .museum-entrance video.intro-video {
   inset: 0;
   width: 100%;
@@ -94,24 +63,16 @@
 <img class="intro-slide" src="assets/home-free-agency.jpg" data-video-title="Free Agency Recap" data-video="assets/home-free-agency.mp4" alt="" loading="lazy" decoding="async">
 <div class="hero-inner"><h1>PRODIGI MEDIA<span>.</span></h1><a class="button primary gallery-entry" href="work.html">Enter the Art Gallery <span aria-hidden="true">→</span></a></div></section>
 </main>
-<div class="gallery-transition" aria-hidden="true"></div>
 <script>
-(() => {
-  const entry = document.querySelector('.gallery-entry');
-  const transition = document.querySelector('.gallery-transition');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  entry.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-        event.ctrlKey || event.shiftKey || event.altKey || reducedMotion.matches) return;
-
-    event.preventDefault();
-    if (transition.classList.contains('is-entering')) return;
-    transition.classList.add('is-entering');
-    window.setTimeout(() => window.location.assign(entry.href), 420);
-  });
-
-  window.addEventListener('pageshow', () => transition.classList.remove('is-entering'));
-})();
+document.querySelector('.gallery-entry').addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try {
+    sessionStorage.setItem('gallery-entry-time', String(Date.now()));
+  } catch {
+    // The link still opens normally when session storage is unavailable.
+  }
+});
 </script>
 </body></html>
