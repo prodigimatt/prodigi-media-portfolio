@@ -35,7 +35,7 @@
 .instagram-preview {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
+  gap: 2px;
 }
 .instagram-preview img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; }
 @media (max-width: 600px) {
@@ -67,8 +67,49 @@
   </form>
 </section><section class="home-instagram" aria-labelledby="instagram-title">
   <h2 id="instagram-title"><a href="https://www.instagram.com/prodigi_media/">View my work on Instagram</a></h2>
-  <script src="https://elfsightcdn.com/platform.js" async></script>
-  <div class="elfsight-app-96160ccb-1391-41aa-a795-4a11383090e2" data-elfsight-app-lazy></div>
+  <div class="instagram-preview" data-feed="https://feeds.behold.so/GwK5uWeM5Kdds27XiqoH"></div>
+  <script>
+  (() => {
+    const grid = document.querySelector('.instagram-preview');
+    async function loadFeed() {
+      try {
+        const response = await fetch(grid.dataset.feed);
+        if (!response.ok) throw new Error('Feed unavailable');
+        const { posts } = await response.json();
+        let count = 0;
+        for (const post of posts.slice(0, 6)) {
+          const thumbnail = post.sizes?.medium?.mediaUrl || post.thumbnailUrl ||
+            (post.mediaType !== 'VIDEO' ? post.mediaUrl : null);
+          if (!thumbnail || !post.permalink) continue;
+          const link = document.createElement('a');
+          const destination = new URL(post.permalink);
+          if (destination.origin !== 'https://www.instagram.com') continue;
+          const image = document.createElement('img');
+          link.href = destination.href;
+          link.setAttribute('aria-label', 'Open Instagram post ' + (++count));
+          image.src = thumbnail;
+          image.alt = '';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          link.append(image);
+          grid.append(link);
+        }
+      } catch {
+        // The heading remains a direct link to Instagram.
+      }
+    }
+    if (!('IntersectionObserver' in window)) {
+      loadFeed();
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      loadFeed();
+    }, {rootMargin: '200px'});
+    observer.observe(grid);
+  })();
+  </script>
 </section>
 </main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/" aria-label="Prodigi Media on Instagram" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><small>© Prodigi Visuals LLC</small></footer><script>
 (() => {
