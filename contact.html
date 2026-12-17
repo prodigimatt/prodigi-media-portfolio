@@ -1,5 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Contact | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=current-nav"><script src="site.js?v=shared-theme" defer></script><style>
+<html lang="en"><head><meta charset="utf-8"><script>
+(() => {
+  let theme;
+  try { theme = localStorage.getItem('prodigi-theme'); } catch {}
+  document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photography and cinematography by Matthew Chavez-Quiros in Orlando, Florida."><title>Contact | Prodigi Media</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=current-nav"><script src="site.js?v=shared-theme" defer></script><style>
 .inquiry-intro {
   position: relative;
   isolation: isolate;
@@ -17,11 +23,12 @@
   height: 100%;
   pointer-events: none;
 }
-.inquiry-backdrop { z-index: -2; object-fit: cover; }
+.inquiry-backdrop { z-index: 0; object-fit: cover; }
+.inquiry-intro > :not(video) { position: relative; z-index: 2; }
 .inquiry-intro::before {
   content: "";
-  z-index: -1;
-  background: linear-gradient(120deg, #000d, #0009);
+  z-index: 1;
+  background: linear-gradient(120deg, rgba(0, 0, 0, .87), rgba(0, 0, 0, .6));
 }
 .home-instagram {
   margin: 0 auto;
@@ -114,4 +121,18 @@
   })();
   </script>
 </section>
-</main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/" aria-label="Prodigi Media on Instagram" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><small>© Prodigi Visuals LLC</small></footer></body></html>
+</main><footer><a href="./">Prodigi Media</a><a href="https://www.instagram.com/prodigi_media/" aria-label="Prodigi Media on Instagram" style="display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><small>© Prodigi Visuals LLC</small></footer><script>
+(() => {
+  const video = document.querySelector('.inquiry-backdrop');
+  function resumeBackground() {
+    if (!document.hidden && video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }
+  video.addEventListener('loadeddata', resumeBackground, {once:true});
+  window.addEventListener('pageshow', resumeBackground);
+  document.addEventListener('visibilitychange', resumeBackground);
+  resumeBackground();
+})();
+</script></body></html>
