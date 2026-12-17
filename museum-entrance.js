@@ -23,7 +23,8 @@ function selectNextSlide() {
   if (position === 3 && videos.length) {
     return videos[videoIndex++ % videos.length];
   }
-  return photos[photoIndex++ % photos.length];
+  const photo = photos[photoIndex++ % photos.length];
+  return photo === currentSlide && photos.length > 1 ? photos[photoIndex++ % photos.length] : photo;
 }
 let slideshowTimer;
 let player;
@@ -43,10 +44,21 @@ function showSlide() {
   museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slide.src + '")');
   removePlayer();
   if (!slide.dataset.video) {
-    scheduleNext();
+    scheduleNext(4500);
     return;
   }
 
+  const posterHold = Number(slide.dataset.posterHold);
+  if (posterHold > 0) {
+    window.clearTimeout(slideshowTimer);
+    slideshowTimer = window.setTimeout(() => startVideo(slide), posterHold);
+    return;
+  }
+
+  startVideo(slide);
+}
+
+function startVideo(slide) {
   if (slide.dataset.video.startsWith('assets/')) {
     const video = document.createElement('video');
     video.className = 'intro-video';
@@ -140,4 +152,4 @@ function updateSlideshow() {
 museumEntrance.style.setProperty('--slide-backdrop', 'url("' + slides[0].src + '")');
 prefersReducedMotion.addEventListener('change', updateSlideshow);
 document.addEventListener('visibilitychange', updateSlideshow);
-advanceSlide();
+updateSlideshow();
