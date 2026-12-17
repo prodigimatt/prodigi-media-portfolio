@@ -20,3 +20,38 @@ if (viewer) {
     if (event.key === 'ArrowRight') show(position + 1);
   });
 }
+
+const navigation = document.querySelector('.masthead nav');
+if (navigation) {
+  const darkPreference = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeToggle = document.createElement('button');
+  themeToggle.type = 'button';
+  themeToggle.className = 'theme-toggle';
+  themeToggle.setAttribute('aria-label', 'Dark mode');
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    themeToggle.textContent = theme === 'dark' ? '☀' : '☾';
+  }
+
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('prodigi-theme'); } catch {}
+  applyTheme(savedTheme || (darkPreference.matches ? 'dark' : 'light'));
+  navigation.append(themeToggle);
+
+  themeToggle.addEventListener('click', () => {
+    savedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(savedTheme);
+    try { localStorage.setItem('prodigi-theme', savedTheme); } catch {}
+  });
+  window.addEventListener('storage', event => {
+    if (event.storageArea !== localStorage || (event.key !== 'prodigi-theme' && event.key !== null)) return;
+    savedTheme = event.newValue;
+    applyTheme(savedTheme || (darkPreference.matches ? 'dark' : 'light'));
+  });
+
+  darkPreference.addEventListener('change', event => {
+    if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
+  });
+}
