@@ -28,6 +28,13 @@
 .inquiry-intro:not(.has-playing-video)::before {
   background: var(--inquiry-shade), url("assets/home-elite.jpg") center / cover no-repeat;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .inquiry-intro:not(.has-playing-video)::before {
+    background: var(--inquiry-shade),
+      url("assets/contact-elite-motion.webp") center / cover no-repeat,
+      url("assets/home-elite.jpg") center / cover no-repeat;
+  }
+}
 .home-instagram {
   margin: 0 auto;
   max-width: 1100px;
