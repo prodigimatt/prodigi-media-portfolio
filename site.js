@@ -55,3 +55,27 @@ if (navigation) {
     if (!savedTheme) applyTheme(event.matches ? 'dark' : 'light');
   });
 }
+
+const homeLink = document.querySelector('.masthead .brand');
+const logo = homeLink?.querySelector('.logo');
+if (logo && typeof logo.animate === 'function') {
+  let logoClickAnimation;
+  homeLink.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    event.preventDefault();
+    logoClickAnimation?.cancel();
+    logoClickAnimation = logo.animate([
+      {transform: 'scale(.88)', filter: 'drop-shadow(0 0 0 transparent)'},
+      {transform: 'scale(1.22) rotate(-7deg)', filter: 'drop-shadow(0 0 8px #ff2727)', offset: .45},
+      {transform: 'scale(1)', filter: 'drop-shadow(0 0 0 transparent)'}
+    ], {duration: 360, easing: 'ease-out'});
+
+    const target = new URL(homeLink.href);
+    const onHome = location.origin === target.origin &&
+      (location.pathname === target.pathname || location.pathname === target.pathname + 'index.html');
+    if (!onHome) logoClickAnimation.onfinish = () => location.assign(target.href);
+  });
+}
