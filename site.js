@@ -83,7 +83,7 @@ if (logo && typeof logo.animate === 'function') {
 const tabAccents = {'work.html': '--work-hover', 'about.html': '--about-hover', 'contact.html': '--contact-hover'};
 let pendingTabAnimation;
 let themePressAnimation;
-navigation?.addEventListener('click', event => {
+function animatePress(event) {
   const tab = event.target.closest('a[href], .theme-toggle');
   if (!tab || typeof tab.animate !== 'function' || event.defaultPrevented ||
       event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey ||
@@ -107,8 +107,19 @@ navigation?.addEventListener('click', event => {
 
   if (isLink) {
     pendingTabAnimation = press;
-    if (!tab.hasAttribute('aria-current')) press.onfinish = () => location.assign(tab.href);
+    if (!tab.hasAttribute('aria-current')) {
+      press.onfinish = () => {
+        if (tab.matches('.gallery-entry')) {
+          try { sessionStorage.setItem('gallery-entry-time', String(Date.now())); } catch {}
+        }
+        location.assign(tab.href);
+      };
+    }
   } else {
     themePressAnimation = press;
   }
-});
+}
+
+navigation?.addEventListener('click', animatePress);
+document.querySelector('.work .work-grid')?.addEventListener('click', animatePress);
+document.querySelector('.museum-entrance .gallery-entry')?.addEventListener('click', animatePress);
