@@ -79,3 +79,36 @@ if (logo && typeof logo.animate === 'function') {
     if (!onHome) logoClickAnimation.onfinish = () => location.assign(target.href);
   });
 }
+
+const tabAccents = {'work.html': '--work-hover', 'about.html': '--about-hover', 'contact.html': '--contact-hover'};
+let pendingTabAnimation;
+let themePressAnimation;
+navigation?.addEventListener('click', event => {
+  const tab = event.target.closest('a[href], .theme-toggle');
+  if (!tab || typeof tab.animate !== 'function' || event.defaultPrevented ||
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey ||
+      event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const isLink = tab.matches('a[href]');
+  if (isLink) {
+    event.preventDefault();
+    pendingTabAnimation?.cancel();
+  } else {
+    themePressAnimation?.cancel();
+  }
+
+  const style = getComputedStyle(tab);
+  const accent = style.getPropertyValue(tabAccents[tab.getAttribute('href')] || '--red').trim() || style.color;
+  const press = tab.animate([
+    {transform: 'scale(.92)'},
+    {transform: 'scale(1.08)', color: accent, filter: 'drop-shadow(0 0 5px ' + accent + ')', offset: .48},
+    {transform: 'scale(1)'}
+  ], {duration: 260, easing: 'ease-out'});
+
+  if (isLink) {
+    pendingTabAnimation = press;
+    if (!tab.hasAttribute('aria-current')) press.onfinish = () => location.assign(tab.href);
+  } else {
+    themePressAnimation = press;
+  }
+});
